@@ -1,0 +1,161 @@
+openapi: 3.0.3
+info:
+  title: JSONPlaceholder Posts API
+  version: 1.0.0
+  description: |
+    Sample API reference for the Posts resource of JSONPlaceholder, a free public
+    REST API for testing. Write requests (POST, PUT, DELETE) return realistic
+    responses but do not save any data.
+
+    Portfolio sample by Jothika Gurumoorthi.
+servers:
+  - url: https://jsonplaceholder.typicode.com
+    description: Public test server (no authentication)
+tags:
+  - name: Posts
+    description: Create, read, update and delete blog posts.
+paths:
+  /posts:
+    get:
+      tags: [Posts]
+      summary: List posts
+      description: Returns all 100 posts, or only the posts by one user when you add `userId`.
+      operationId: listPosts
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          description: Returns only the posts written by this user (1–10).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10
+          example: 1
+      responses:
+        '200':
+          description: A list of posts.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+              example:
+                - userId: 1
+                  id: 1
+                  title: sunt aut facere repellat provident occaecati excepturi optio reprehenderit
+                  body: "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum"
+    post:
+      tags: [Posts]
+      summary: Create a post
+      description: Creates a new post and returns it with its new `id`.
+      operationId: createPost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+            example:
+              title: Preparing for your first HBOT session
+              body: Eat a light meal and wear cotton clothing.
+              userId: 1
+      responses:
+        '201':
+          description: The post was created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+              example:
+                title: Preparing for your first HBOT session
+                body: Eat a light meal and wear cotton clothing.
+                userId: 1
+                id: 101
+  /posts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: The ID of the post (1–100).
+        schema:
+          type: integer
+        example: 1
+    get:
+      tags: [Posts]
+      summary: Get a post
+      description: Returns one post by its ID.
+      operationId: getPost
+      responses:
+        '200':
+          description: The post.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: No post exists with this ID. The response body is an empty object.
+          content:
+            application/json:
+              example: {}
+    put:
+      tags: [Posts]
+      summary: Replace a post
+      description: Replaces every field of a post. Send all fields, not only the ones that change.
+      operationId: updatePost
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+            example:
+              title: Updated title
+              body: Updated body text.
+              userId: 1
+      responses:
+        '200':
+          description: The updated post.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+              example:
+                id: 1
+                title: Updated title
+                body: Updated body text.
+                userId: 1
+    delete:
+      tags: [Posts]
+      summary: Delete a post
+      description: Deletes a post. The response body is an empty object.
+      operationId: deletePost
+      responses:
+        '200':
+          description: The post was deleted.
+          content:
+            application/json:
+              example: {}
+components:
+  schemas:
+    PostInput:
+      type: object
+      required: [title, body, userId]
+      properties:
+        title:
+          type: string
+          description: The title of the post.
+        body:
+          type: string
+          description: The text of the post.
+        userId:
+          type: integer
+          description: The ID of the user who wrote the post.
+    Post:
+      allOf:
+        - $ref: '#/components/schemas/PostInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+              description: The unique ID of the post, assigned by the server.

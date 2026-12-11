@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="hbot-overview">
+  <title>What is hyperbaric oxygen therapy?</title>
+  <shortdesc>Hyperbaric oxygen therapy (HBOT) means breathing pure oxygen in a chamber where the air pressure is higher than normal, which helps your blood carry more oxygen to a wound.</shortdesc>
+  <conbody>
+    <p>Each session usually lasts about 2 hours, including time to raise and lower the pressure. Most patients need a series of sessions, often 5 days a week.</p>
+    <section>
+      <title>Why your doctor may recommend HBOT</title>
+      <p>Extra oxygen in the blood can help wounds that heal slowly, such as some diabetic foot ulcers.</p>
+    </section>
+  </conbody>
+</concept>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="items-not-allowed">
+  <title>Items not allowed in the chamber</title>
+  <shortdesc>Leave these items outside the chamber. The staff will give you a locker.</shortdesc>
+  <refbody>
+    <simpletable>
+      <sthead>
+        <stentry>Item</stentry>
+        <stentry>Reason</stentry>
+      </sthead>
+      <strow>
+        <stentry>Phones, watches, hearing aids</stentry>
+        <stentry>Batteries and electronics can spark.</stentry>
+      </strow>
+      <strow>
+        <stentry>Jewellery, hairpins, metal items</stentry>
+        <stentry>Metal can damage the chamber and build up heat.</stentry>
+      </strow>
+      <strow>
+        <stentry>Lighters and matches</stentry>
+        <stentry>They are a fire risk in a high-oxygen chamber.</stentry>
+      </strow>
+      <strow>
+        <stentry>Lotion, oil, makeup, hair products</stentry>
+        <stentry>Petroleum-based products can catch fire in pure oxygen.</stentry>
+      </strow>
+    </simpletable>
+  </refbody>
+</reference>

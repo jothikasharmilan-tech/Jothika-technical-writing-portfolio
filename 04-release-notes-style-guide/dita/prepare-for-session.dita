@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="prepare-for-session">
+  <title>Prepare for your HBOT session</title>
+  <shortdesc>Follow these steps on the day of each session so your treatment is safe and on time.</shortdesc>
+  <taskbody>
+    <prereq>Your doctor has confirmed your session schedule.</prereq>
+    <steps>
+      <step><cmd>Eat a light meal 1–2 hours before your session.</cmd>
+        <info>If you have diabetes, check your blood sugar and bring the reading with you.</info></step>
+      <step><cmd>Take your usual medicines, unless your doctor tells you otherwise.</cmd></step>
+      <step><cmd>Wear the 100% cotton clothing the clinic gives you.</cmd></step>
+      <step><cmd>Remove all lotion, oil, hair products, perfume and makeup.</cmd>
+        <info>These can be a fire risk in a high-oxygen chamber.</info></step>
+      <step><cmd>Leave your phone, watch, jewellery and other metal or electronic items in your locker.</cmd></step>
+      <step><cmd>Tell the staff if you have a cold, fever or blocked nose.</cmd></step>
+    </steps>
+    <result>You are ready to enter the chamber.</result>
+  </taskbody>
+</task>

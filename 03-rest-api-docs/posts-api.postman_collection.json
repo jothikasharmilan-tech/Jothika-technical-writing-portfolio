@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "JSONPlaceholder Posts API",
+    "description": "Tested requests for the Posts API reference. Portfolio sample by Jothika Gurumoorthi.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://jsonplaceholder.typicode.com" }
+  ],
+  "item": [
+    {
+      "name": "List posts by user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts?userId=1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('Every post belongs to user 1', () => pm.response.json().forEach(p => pm.expect(p.userId).to.eql(1)));"
+      ] } }]
+    },
+    {
+      "name": "Get a post",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('Post has id 1', () => pm.expect(pm.response.json().id).to.eql(1));"
+      ] } }]
+    },
+    {
+      "name": "Get a post that does not exist",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/posts/999"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+      ] } }]
+    },
+    {
+      "name": "Create a post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Preparing for your first HBOT session\",\n  \"body\": \"Eat a light meal and wear cotton clothing.\",\n  \"userId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/posts"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+        "pm.test('New post has id 101', () => pm.expect(pm.response.json().id).to.eql(101));"
+      ] } }]
+    },
+    {
+      "name": "Replace a post",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json; charset=UTF-8" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated title\",\n  \"body\": \"Updated body text.\",\n  \"userId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+      ] } }]
+    },
+    {
+      "name": "Delete a post",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+      ] } }]
+    }
+  ]
+}
